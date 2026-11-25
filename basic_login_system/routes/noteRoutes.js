@@ -26,3 +26,19 @@ router.post("/", async (req, res) => {
         });
     }
 });
+
+// GET / - Retrieve notes belonging to the authenticated user
+router.get("/", async (req, res) => {
+    try {
+        const notes = await Note.find({
+            user: req.user._id,
+        });
+
+        return res.status(200).json(notes);
+
+    } catch (error) {
+        return res.status(500).json({
+            message: error.message,
+        });
+    }
+});
