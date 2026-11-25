@@ -1,0 +1,8 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+
+# Previous Lab 1 Git backup
+basic_login_system/.git_lab1_backup/
