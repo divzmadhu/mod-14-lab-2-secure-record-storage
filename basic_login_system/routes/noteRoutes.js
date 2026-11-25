@@ -76,3 +76,35 @@ router.put("/:id", async (req, res) => {
         });
     }
 });
+
+// DELETE /:id - Delete a note owned by the authenticated user
+router.delete("/:id", async (req, res) => {
+    try {
+        const note = await Note.findById(req.params.id);
+
+        // Check whether the note exists
+        if (!note) {
+            return res.status(404).json({
+                message: "Note not found.",
+            });
+        }
+
+        // Check whether the logged-in user owns this note
+        if (note.user.toString() !== req.user._id) {
+            return res.status(403).json({
+                message: "User is not authorized to delete this note.",
+            });
+        }
+
+        await note.deleteOne();
+
+        return res.status(200).json({
+            message: "Note deleted successfully.",
+        });
+
+    } catch (error) {
+        return res.status(500).json({
+            message: error.message,
+        });
+    }
+});
