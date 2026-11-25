@@ -42,3 +42,37 @@ router.get("/", async (req, res) => {
         });
     }
 });
+
+// PUT /:id - Update a note owned by the authenticated user
+router.put("/:id", async (req, res) => {
+    try {
+        const note = await Note.findById(req.params.id);
+
+        // Check whether the note exists
+        if (!note) {
+            return res.status(404).json({
+                message: "Note not found.",
+            });
+        }
+
+        // Check whether the logged-in user owns this note
+        if (note.user.toString() !== req.user._id) {
+            return res.status(403).json({
+                message: "User is not authorized to update this note.",
+            });
+        }
+
+        // Update the note
+        note.title = req.body.title ?? note.title;
+        note.content = req.body.content ?? note.content;
+
+        const updatedNote = await note.save();
+
+        return res.status(200).json(updatedNote);
+
+    } catch (error) {
+        return res.status(400).json({
+            message: error.message,
+        });
+    }
+});
