@@ -10,6 +10,9 @@ import connectDB from "./config/db.js";
 // 4. Import user-related routes
 import userRoutes from "./routes/userRoutes.js";
 
+
+import noteRoutes from "./routes/noteRoutes.js";
+
 // 5. Create an Express application
 const app = express();
 
@@ -18,6 +21,9 @@ app.use(express.json());
 
 // 7. Connect user routes to the application
 app.use("/api/users", userRoutes);
+
+// 7.1. Connect Notes API routes to the application
+app.use("/api/notes", noteRoutes);
 
 // 8. Define the port using environment variables
 const PORT = process.env.PORT || 3000;
